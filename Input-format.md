@@ -8,21 +8,19 @@ An example is given below.
 ```ruby
 NoSE::Workload.new do
   # Model
-  NoSE::Model.new do
-    (Entity 'items' do
-      ID     'ItemID'
-      String 'Title', 50
-      String 'Desc', 200
-    end) * 1_000
+  (Entity 'items' do
+    ID     'ItemID'
+    String 'Title', 50
+    String 'Desc', 200
+  end) * 1_000
 
-    (Entity 'likes' do
-      ID         'LikeID'
-      Date       'LikedAt'
-    end) * 10_000
+  (Entity 'likes' do
+    ID         'LikeID'
+    Date       'LikedAt'
+  end) * 10_000
 
-    HasOne 'item',    'likes',
-           'likes' => 'items'
-  end
+  HasOne 'item',    'likes',
+         'likes' => 'items'
 
   # Workload
   Q 'SELECT items.* FROM items WHERE items.ItemID = ?', 0.9
